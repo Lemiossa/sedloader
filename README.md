@@ -7,7 +7,6 @@ Bootloader do sedge feito totalmente em assembly!
 Execute o script de configuração:
 ```bash
 ./configure.sh
-
 ```
 Ele irá verificar os comandos necessários para compilar e gerar um config.mk
 Caso algo não esteja instalado, ele irá avisar.

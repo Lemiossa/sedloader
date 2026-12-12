@@ -3,12 +3,32 @@
 
 -include config.mk 
 
-VERSION := v0.1.0
-NAME := sedloader
+VERSION 	:= v0.1.0
+NAME 		:= sedloader
 
-BUILD_DIR := $(CURDIR)/build 
-BIN_DIR := $(BUILD_DIR)/bin
+BUILD_DIR 	:= $(CURDIR)/build
+SRC_DIR     := $(CURDIR)/src
 
-AS ?= nasm
+BIN_DIR 	:= $(BUILD_DIR)/bin
 
-ASFLAGS := -DVERSION=\"$(VERSION)\"
+AS 			?= nasm
+ASFLAGS 	:= -DVERSION=\"$(VERSION)\"
+
+STAGE1      := $(BIN_DIR)/stage1.bin
+
+TARGET 		:= $(BIN_DIR)/$(NAME)
+
+.PHONY: all clean
+
+all: $(TARGET)
+
+clean:
+	rm -rf $(BUILD_DIR)
+
+$(TARGET): $(STAGE1)
+	mkdir -p $(dir $@) 
+	cat $^ > $@
+
+$(STAGE1): $(SRC_DIR)/stage1.asm
+	mkdir -p $(dir $@)
+	$(AS) $(ASFLAGS) -f bin -o $@ $<

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Configura o config.mk com cada programa para compilação
 
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
 CONFIG_FILE="$ROOT_DIR/config.mk"
 
 check_cmd() {
@@ -17,7 +17,6 @@ check_cmd() {
 		return 1
 	fi
 }
-
 
 check_and_add_cmd() {
 	# Procura um comando e coloca em CONFIG_FILE

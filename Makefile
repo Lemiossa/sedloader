@@ -3,7 +3,7 @@
 
 -include config.mk 
 
-VERSION 	:= v0.1.0
+VERSION 	:= v0.2.0
 NAME 		:= sedloader
 
 BUILD_DIR 	:= $(CURDIR)/build

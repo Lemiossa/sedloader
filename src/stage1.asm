@@ -12,7 +12,7 @@ mov sp, 0x7c00 ; Pilha cresce pra baixo: fica abaixo do bootloader
 sti 
 cld
 
-mov si, msg
+mov si, boot_msg
 call print_string
 
 jmp $
@@ -34,9 +34,8 @@ print_string:
 	pop ax
 	ret
 
+boot_msg: db 'Sedloader ', VERSION, `\r\n`, 0x00
 
-
-msg: db 'Hello World', 0x00
 ; no byte 446 após o endereço 0x7c00 fica a tabela de partições
 ; cada uma tem 16 bytes, totalizando 64 bytes até o offset 512 relativo ao 0x7c00
 times 446 - ($ - $$) 	db 0

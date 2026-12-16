@@ -12,10 +12,35 @@ mov sp, 0x7c00 ; Pilha cresce pra baixo: fica abaixo do bootloader
 sti 
 cld
 
+; BIOS coloca o drive(identificador de disco) em dl, salvar ele.
+mov byte[drive], dl
+
+; Para fazer a leitura, a gente precisa das informações do disco: Cabeças, setores e trilhas
+; Usamos bios 13h ah=0x08
+mov ah, 0x08
+; Algumas BIOS tem bugs com ES:DI != 0
+; então, zerar os dois
+xor di, di
+mov es, di
+int 0x13
+jnc _disk_init_success
+
+; Erro
+mov si, disk_err_msg
+call print_string
+jmp halt
+_disk_init_success:
+; Conseguiu executar
+
 mov si, boot_msg
 call print_string
 
-jmp $
+; Parar a CPU
+halt:
+	cli
+	hlt
+
+
 
 ; Imprime uma string no console usando put_char
 ; DS:SI Ponteiro para string
@@ -34,7 +59,9 @@ print_string:
 	pop ax
 	ret
 
-boot_msg: db 'Sedloader ', VERSION, `\r\n`, 0x00
+drive: 			db 0x00
+boot_msg: 		db 'Sedloader ', VERSION, `\r\n`, 0x00
+disk_err_msg: 	db 'Erro de disco, o sistema nao pode iniciar.', `\r\n`, 0x00
 
 ; no byte 446 após o endereço 0x7c00 fica a tabela de partições
 ; cada uma tem 16 bytes, totalizando 64 bytes até o offset 512 relativo ao 0x7c00

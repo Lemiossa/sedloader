@@ -8,27 +8,13 @@ check_cmd() {
 	# Procura um comando
 	# Retorna 0 se existir
 	# $1 = nome do comando
+	# Define como variável se $2 não estiver vazio(é o nome da variável)
 	printf "Checando %s... " "$1"
 	if command -v "$1" > /dev/null 2>&1; then
 		printf "ok.\r\n"
-		return 0
-	else
-		printf "nao.\r\n"
-		return 1
-	fi
-}
-
-check_and_add_cmd() {
-	# Procura um comando e coloca em CONFIG_FILE
-	# Retorna 0 se existir
-	# $1 = nome do comando
-	# $2 = nome da variavel
-	printf "Checando %s... " "$1"
-	local p="$(command -v "$1")"
-	local status="$?"
-	if [ "$status" -eq 0 ]; then 
-		printf "%s := %s\r\n" "$2" "$p" >> "$CONFIG_FILE"
-		printf "ok.\r\n"
+		if [ -n "$2" ]; then
+			printf "%s := %s\r\n" "$2" "$(command -v "$1")" >> "$CONFIG_FILE"
+		fi
 		return 0
 	else
 		printf "nao.\r\n"
@@ -39,5 +25,5 @@ check_and_add_cmd() {
 echo "# Gerado automaticamente por configure.sh" > "$CONFIG_FILE"
 echo "# Nao alterar!" >> "$CONFIG_FILE"
 
-check_cmd 			"make" 			|| exit 1
-check_and_add_cmd 	"nasm" "AS" 	|| exit 1
+check_cmd "make" 	  || exit 1
+check_cmd "nasm" "AS" || exit 1

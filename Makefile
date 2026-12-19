@@ -3,7 +3,7 @@
 
 -include config.mk 
 
-VERSION 	:= v0.3.0
+VERSION 	:= v0.3.1
 NAME 		:= sedloader
 
 BUILD_DIR 	:= $(CURDIR)/build
@@ -12,7 +12,7 @@ SRC_DIR     := $(CURDIR)/src
 BIN_DIR 	:= $(BUILD_DIR)/bin
 
 AS 			?= nasm
-ASFLAGS 	:= -DVERSION=\"$(VERSION)\"
+ASFLAGS 	:= -DVERSION=\"$(VERSION)\" -I$(SRC_DIR)
 
 STAGE1      := $(BIN_DIR)/stage1.bin
 

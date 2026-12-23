@@ -1,15 +1,19 @@
 ; stage1.asm
 ; Criado por Matheus Leme da Silva
+
+%include "config.inc"
+
 bits 16
-org 0x7c00
+cpu 8086
+org STAGE1_OFF
 
 _start:
 	cli
-	xor ax, ax
+	mov ax, STAGE1_SEG
 	mov ds, ax
 	mov es, ax
 	mov ss, ax
-	mov sp, 0x7c00 ; Pilha cresce pra baixo: fica abaixo do bootloader
+	mov sp, STAGE1_OFF ; Pilha cresce pra baixo: fica abaixo do bootloader
 	sti 
 	cld
 
@@ -19,47 +23,44 @@ _start:
 	mov si, boot_msg
 	call print_string
 
-	; Pegar SPT e Heads
-	call disk_get_params
-	jnc _disk_get_params_ok
-	
-	; erro
+	mov bx, STAGE2_SEG
+	mov es, bx
+	mov bx, STAGE2_OFF
+
+	; ler disco
+	mov byte[DAP+disk_address_packet.size], 0x10
+	mov byte[DAP+disk_address_packet.res], 0x00
+	mov word[DAP+disk_address_packet.sectors], STAGE2_SCT
+	mov word[DAP+disk_address_packet.offset], STAGE2_OFF
+	mov word[DAP+disk_address_packet.segment], STAGE2_SEG
+	mov word[DAP+disk_address_packet.lba], 1
+	mov si, DAP
+	mov dl, byte[drive]
+	call disk_read
+	jnc read_ok
+
 	mov si, disk_err_msg
 	call print_string
 	jmp halt
-_disk_get_params_ok:
-	mov byte[heads], dh
-	mov byte[spt], cl
+read_ok:
+	mov dl, byte[drive]
+	jmp STAGE2_SEG:STAGE2_OFF
 
 ; Parar a CPU
 halt:
+	mov si, halt_msg
+	call print_string
 	cli
 	hlt
-	
-; Imprime uma string no console usando put_char
-; DS:SI Ponteiro para string
-print_string:
-	push ax
-	push si 
-	mov ah, 0x0e
-.loop:
-	lodsb
-	test al, al
-	jz .end
-	int 0x10
-	jmp .loop
-.end:
-	pop si 
-	pop ax
-	ret
 
 %include "disk.inc"
+%include "console.inc"
 
-drive: 			db 0x00
-boot_msg: 		db 'Sedloader ', VERSION, `\r\n`, 0x00
-disk_err_msg: 	db 'Erro de disco, o sistema nao pode iniciar.', `\r\n`, 0x00
-heads:          db 0x00
-spt:            db 0x00
+drive: 								db 0x00
+boot_msg: 							db 'Sedloader stage1 ', VERSION, ENDL
+disk_err_msg: 						db 'Erro de disco', ENDL
+halt_msg:                           db 'Sistema parado', ENDL
+DAP: times disk_address_packet_size db 0x00
 
 ; no byte 446 após o endereço 0x7c00 fica a tabela de partições
 ; cada uma tem 16 bytes, totalizando 64 bytes até o offset 512 relativo ao 0x7c00
@@ -67,4 +68,4 @@ times 446 - ($ - $$) 	db 0
 times 64 				db 0
 
 db 0x55
-db 0xaa
+db 0xAA

@@ -1,0 +1,11 @@
+%ifndef CONFIG_INC
+%define CONFIG_INC
+
+%define STAGE1_SEG 0x0000
+%define STAGE1_OFF 0x7C00
+
+%define STAGE2_SEG 0x0000
+%define STAGE2_OFF 0x8000
+%define STAGE2_SCT 16
+
+%endif ; CONFIG_INC

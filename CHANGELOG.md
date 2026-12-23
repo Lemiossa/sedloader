@@ -1,6 +1,11 @@
 # Changelog
 Todas as versões do sedloader
 
+## [0.4.0] - 22/12/2026
+
+- Stage2 implementado!
+- Removi chamadas pra CHS, agora o disk.inc tem funções EDD, mais faceis de usar.
+
 ## [0.3.1] - 19/12/2026
 
 Pequena correção no configure.sh:

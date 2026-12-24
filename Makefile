@@ -3,21 +3,21 @@
 
 -include config.mk 
 
-VERSION 	:= v0.4.0
+VERSION 	:= v0.5
 NAME 		:= sedloader
 
-BUILD_DIR 	:= $(CURDIR)/build
-SRC_DIR     := $(CURDIR)/src
+BUILDDIR 	:= $(CURDIR)/build
+SRCDIR     := $(CURDIR)/src
 
-BIN_DIR 	:= $(BUILD_DIR)/bin
+BINDIR 	:= $(BUILDDIR)/bin
 
 AS 			?= nasm
-ASFLAGS 	:= -DVERSION=\"$(VERSION)\" -I$(SRC_DIR)
+ASFLAGS 	:= -DVERSION=\"$(VERSION)\" -I$(SRCDIR)
 
-STAGE1      := $(BIN_DIR)/stage1.bin
-STAGE2      := $(BIN_DIR)/stage2.bin
+STAGE1      := $(BINDIR)/stage1.bin
+STAGE2      := $(BINDIR)/stage2.bin
 
-TARGET 		:= $(BIN_DIR)/$(NAME)
+TARGET 		:= $(BINDIR)/$(NAME)
 
 .PHONY: all clean
 
@@ -30,10 +30,10 @@ $(TARGET): $(STAGE1) $(STAGE2)
 	mkdir -p $(dir $@) 
 	cat $^ > $@
 
-$(STAGE1): $(SRC_DIR)/stage1.asm
+$(STAGE1): $(SRCDIR)/stage1.asm
 	mkdir -p $(dir $@)
 	$(AS) $(ASFLAGS) -f bin -o $@ $<
 
-$(STAGE2): $(SRC_DIR)/stage2.asm
+$(STAGE2): $(SRCDIR)/stage2.asm
 	mkdir -p $(dir $@)
 	$(AS) $(ASFLAGS) -f bin -o $@ $<

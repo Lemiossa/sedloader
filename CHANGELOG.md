@@ -1,6 +1,11 @@
 # Changelog
 Todas as versões do sedloader
 
+## [0.5] - 23/12/2026
+
+Agora o formato de versões mudou, sendo o patch não obrigatório. Novo formato: MAJOR.MINOR[-PATCH]
+Mudei o estilo de código.
+
 ## [0.4.0] - 22/12/2026
 
 - Stage2 implementado!

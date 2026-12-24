@@ -1,6 +1,10 @@
 # Changelog
 Todas as versões do sedloader
 
+## [0.5.0] - 23/12/2026
+
+Mudei o estilo de código.
+
 ## [0.4.0] - 22/12/2026
 
 - Stage2 implementado!

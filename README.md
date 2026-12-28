@@ -16,5 +16,11 @@ Após configurar, execute:
 make 
 ```
 
-## Licença 
+## Instalando
+
+Para instalar o bootloader em um disco/imagem, você precisa de, no mínimo 32 setores reservados num disco floppy ou a primeira partição precisa começar no setor 32
+
+
+
+## Licença
 Sedloader usa a licença [MIT](LICENSE)

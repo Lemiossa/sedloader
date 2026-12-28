@@ -3,37 +3,36 @@
 
 -include config.mk 
 
-VERSION 	:= v0.5.0
+VERSION 	:= v0.6.0
 NAME 		:= sedloader
 
-BUILDDIR 	:= $(CURDIR)/build
-SRCDIR     := $(CURDIR)/src
-
-BINDIR 	:= $(BUILDDIR)/bin
+SRCDIR      := $(CURDIR)/src
+TESTSDIR    := $(CURDIR)/tests
 
 AS 			?= nasm
-ASFLAGS 	:= -DVERSION=\"$(VERSION)\" -I$(SRCDIR)
+ASFLAGS 	:= -dVERSION=\"$(VERSION)\"
 
-STAGE1      := $(BINDIR)/stage1.bin
-STAGE2      := $(BINDIR)/stage2.bin
+STAGE1      := $(CURDIR)/stage1.bin
+STAGE2      := $(CURDIR)/stage2.bin
 
-TARGET 		:= $(BINDIR)/$(NAME)
+TARGET 		:= $(CURDIR)/$(NAME)
 
-.PHONY: all clean
+.PHONY: all clean test
 
-all: $(TARGET)
+all: $(STAGE1) $(STAGE2)
 
 clean:
-	rm -rf $(BUILD_DIR)
+	rm -f $(STAGE1) $(STAGE2)
 
-$(TARGET): $(STAGE1) $(STAGE2)
-	mkdir -p $(dir $@) 
-	cat $^ > $@
+test: $(STAGE1) $(STAGE2)
+	mkdir -p $(TESTSDIR)
+	cat $(STAGE1) $(STAGE2) > $(TESTSDIR)/sedloader.img
+	$(QEMU) -fda $(TESTSDIR)/sedloader.img -serial stdio
 
 $(STAGE1): $(SRCDIR)/stage1.asm
 	mkdir -p $(dir $@)
-	$(AS) $(ASFLAGS) -f bin -o $@ $<
+	$(AS) $(ASFLAGS) $< $@
 
 $(STAGE2): $(SRCDIR)/stage2.asm
 	mkdir -p $(dir $@)
-	$(AS) $(ASFLAGS) -f bin -o $@ $<
+	$(AS) $(ASFLAGS) $< $@

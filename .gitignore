@@ -1,5 +1,4 @@
 config.mk
 build/
-*.o
 *.bin
 *.img

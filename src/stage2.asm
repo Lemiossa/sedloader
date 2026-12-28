@@ -8,10 +8,10 @@
 ; FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 ; LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 ; DEALINGS IN THE SOFTWARE.
-%include "config.inc"
+include "config.inc"
+include "macros.inc"
 
-bits 16
-cpu 8086
+use16
 org STAGE2_OFF
 
 _start:
@@ -28,18 +28,41 @@ _start:
 	mov si, boot_msg
 	call print_string
 
+	movzx si, byte[drive]
+	mov ax, 1
+	mov dx, 0
+	mov di, fat_part
+	call fat_init
+	jc .fat_error
+	
+	
+	
+	jmp halt
+	
+.fat_error:
+	mov si, fat_err_msg
+	call print_string
+	jmp halt
+
 ; Parar a CPU
+; Entrada:
+;   Nenhuma
+; Saída:
+;   Nenhuma
 halt:
 	mov si, halt_msg
 	call print_string
 	cli
 	hlt
 
-%include "console.inc"
+include "io/console.inc"
+include "io/disk.inc"
+include "filesystems/fat.inc"
 
-drive: 								db 0x00
-boot_msg: 							db 'Sedloader stage2 ', VERSION, ENDL
-disk_err_msg: 						db 'Erro de disco', ENDL
-halt_msg:                           db 'Sistema parado', ENDL
-
-times (8 * 1024) - ($ - $$) db 0
+drive:         db 0x00
+boot_msg:      db 'Sedloader stage2 ', VERSION, ENDL
+disk_err_msg:  db 'Erro de disco', ENDL
+halt_msg:      db 'Sistema parado', ENDL
+init_fat_msg:  db 'Inicializando FAT', ENDL
+fat_err_msg:   db 'Falha ao iniciar sistema FAT', ENDL
+fat_part:      times fat_partition.sizeof db 0

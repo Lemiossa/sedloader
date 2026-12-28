@@ -1,5 +1,5 @@
-; fat.asm
-; Cuida dos sistemas de arquivos FAT
+; console.inc
+; Funções comuns de console entre os estágios do bootloader
 ; Copyright 2026 Matheus Leme da Silva
 ; Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”),
 ; to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
@@ -9,6 +9,37 @@
 ; FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 ; LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 ; DEALINGS IN THE SOFTWARE.
-%ifndef FAT_INC
-%define FAT_INC
-%endif ; FAT_INC
+use16
+
+ENDL equ 0x0D, 0x0A, 0x00
+
+; Imprime um caractere
+; Entrada:
+;   AL: Caractere
+; Saída:
+;   Nenhuma
+print_char:
+	push ax
+	mov ah, 0x0E
+	int 0x10
+	pop ax
+	ret
+
+; Imprime uma string no console usando print_char
+; Entrada:
+;   DS:SI: Ponteiro para string
+; Saída:
+;   Nenhuma
+print_string:
+	push ax
+	push si 
+.loop:
+	lodsb
+	test al, al
+	jz .end
+	call print_char
+	jmp .loop
+.end:
+	pop si
+	pop ax
+	ret

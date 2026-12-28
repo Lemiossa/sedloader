@@ -25,12 +25,19 @@ Para operações complexas, SEMPRE escrever passo a passo, por exemplo:
 ; DX:AX = resultado
 ```
 
-Arquivos de inclusão SEMPRE deverão ter include-guard, exemplo:
+Toda função deve ter um cabeçalho logo acima do rótulo, no seguinte formato:
 ```asm
-%ifndef ARQUIVO_INC
-%define ARQUIVO_INC
-%endif ; ARQUIVO_INC
+; Descrição da função
+; Entrada:
+;   REG: Descrição do parâmetro
+; Saída:
+;   REG: Descrição do resultado
+nome_da_funcao:
 ```
+
+- `Entrada:` e `Saída:` são obrigatórios; cada item fica indentado com dois espaços no formato `REG: descrição`
+- Quando não houver parâmetros ou resultado, escreva `Nenhuma` como item da seção
+- A função não deve sujar nenhum registrador além dos declarados na saída
 
 A Nomeclatura também deve ser em snake_case.
 
@@ -38,3 +45,8 @@ A Nomeclatura também deve ser em snake_case.
 ```asm
 mov ax, 0x10 ; Move 0x10 para ax
 ```
+
+# Tags
+
+As tags devem ser escritas no formato "MAJOR.MINOR.PATCH".
+Ou seja, devem ser 0.6.0, 0.6.1 e etc.

@@ -2,3 +2,5 @@ config.mk
 build/
 *.bin
 *.img
+*.h
+sedloader-installer

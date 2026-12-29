@@ -1,6 +1,19 @@
 # Changelog
 Todas as versões do sedloader
 
+## [0.7.0] - 29/12/2026
+
+Instalador do bootloader em C (install.c): grava o stage1 no setor de boot com assinatura 0xAA55 e o stage2 nos setores seguintes. Uso: `./install <disco>`.
+
+Adicionei o alvo `installer` ao Makefile e checagem de gcc e xxd no configure.sh. O alvo `test` cria uma imagem FAT12 e emula com QEMU.
+
+Mudancas no assembly:
+- stage1.asm: jmp short + nop no setor de boot.
+- stage2.asm: alinha o binario a multiplo de 512 bytes e define SERIAL_QEMU.
+- console.inc: suporte a serial (int 0x14) quando SERIAL_QEMU esta definido.
+- disk.inc: correcoes na leitura LBA.
+- macros.inc: novas macros putc e newline.
+
 ## [0.6.0] - 27/12/2026
 
 Movi console.inc e disk.inc para src/io/ e renomeei fat.asm para macros.inc.

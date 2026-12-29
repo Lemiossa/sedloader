@@ -25,6 +25,12 @@ check_cmd() {
 echo "# Gerado automaticamente por configure.sh" > "$CONFIG_FILE"
 echo "# Nao alterar!" >> "$CONFIG_FILE"
 
-check_cmd "make" 	                || exit 1
-check_cmd "fasm" "AS"               || exit 1
+# Obrigatórios
+check_cmd "make" 	                    || exit 1
+check_cmd "fasm"             "AS"       || exit 1
+check_cmd "gcc"              "CC"       || exit 1
+check_cmd "xxd"              "XXD"      || exit 1
+
+# Opcionais
+check_cmd "mkfs.fat"         "MKFS_FAT"
 check_cmd "qemu-system-i386" "QEMU"

@@ -28,14 +28,15 @@ _start:
 	mov si, boot_msg
 	call print_string
 
-	movzx si, byte[drive]
-	mov ax, 1
+	mov al, byte[drive]
+	mov ah, 0
+	mov si, ax
+	
+	mov ax, 0
 	mov dx, 0
 	mov di, fat_part
 	call fat_init
 	jc .fat_error
-	
-	
 	
 	jmp halt
 	
@@ -55,14 +56,20 @@ halt:
 	cli
 	hlt
 
+SERIAL_QEMU equ 1
+
 include "io/console.inc"
 include "io/disk.inc"
+include "io/debug.inc"
 include "filesystems/fat.inc"
+include "messages.inc"
+
 
 drive:         db 0x00
 boot_msg:      db 'Sedloader stage2 ', VERSION, ENDL
-disk_err_msg:  db 'Erro de disco', ENDL
 halt_msg:      db 'Sistema parado', ENDL
 init_fat_msg:  db 'Inicializando FAT', ENDL
 fat_err_msg:   db 'Falha ao iniciar sistema FAT', ENDL
-fat_part:      times fat_partition.sizeof db 0
+fat_part:      times fp.sizeof db 0
+
+times (512 - ($ mod 512)) mod 512 db 0 ; multiplo de 512 bytes

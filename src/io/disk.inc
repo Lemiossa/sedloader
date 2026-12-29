@@ -37,6 +37,8 @@ disk_read:
 	pop dx
 	je .read_loop
 	
+	mov byte[.latest_dl], 0xFF
+	
 	; Pegar geometria do disco
 	push ax
 	push bx
@@ -61,14 +63,14 @@ disk_read:
 	jc .error
 	
 	inc byte[.HDS]
+	jz .error
 	and byte[.SPT], 0x3F
+	jz .error
 	
-	cmp byte[.HDS], 0
-	je .error
-	cmp byte[.SPT], 0
-	je .error
-	
-	mov byte[.latest_dl], dl
+	push ax
+	mov ax, si
+	mov byte[.latest_dl], al
+	pop ax
 .read_loop:
 	; Tratar aumento do segmento
 	cmp bx, 0x8000
@@ -93,7 +95,8 @@ disk_read:
 	push dx
 	
 	push bx
-	movzx bx, byte[.SPT]
+	mov bl, byte[.SPT]
+	mov bh, 0
 	div bx
 	; AX = LBA / SPT 
 	; DX = LBA % SPT
@@ -102,7 +105,8 @@ disk_read:
 	mov cl, dl
 	; CL = Setor
 	mov dx, 0
-	movzx bx, byte[.HDS]
+	mov bl, byte[.HDS]
+	mov bh, 0
 	div bx
 	; AX = Cilindro
 	; DX = Cabeça

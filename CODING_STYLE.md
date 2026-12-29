@@ -1,5 +1,6 @@
 # Estilo de código
 
+## Assembly
 Todo arquivo .asm deve começar com o nome do arquivo uma pequena descrição dele(não é obrigatória) seguido da licença
 TEMPLATE:
 ```asm
@@ -46,7 +47,36 @@ A Nomeclatura também deve ser em snake_case.
 mov ax, 0x10 ; Move 0x10 para ax
 ```
 
-# Tags
+## C
+
+Todo arquivo .c deve começar com o nome do arquivo uma pequena descrição dele(não é obrigatória) seguido da licença
+TEMPLATE:
+```c
+/*
+ARQUIVO
+DESCRIÇÃO
+Copyright 2026 Matheus Leme da Silva
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”),
+to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+*/
+```
+
+A Nomeclatura também deve ser em snake_case.
+
+exemplo:
+```c
+void hello_world(void) {
+	printf("Hello World\r\n");
+}
+```
+
+## Tags
 
 As tags devem ser escritas no formato "MAJOR.MINOR.PATCH".
 Ou seja, devem ser 0.6.0, 0.6.1 e etc.

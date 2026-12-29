@@ -23,6 +23,15 @@ print_char:
 	mov ah, 0x0E
 	int 0x10
 	pop ax
+match =1, SERIAL_QEMU {
+	push ax
+	push dx
+	mov ah, 0x01
+	mov dx, 0x00
+	int 0x14
+	pop dx
+	pop ax
+}
 	ret
 
 ; Imprime uma string no console usando print_char
@@ -43,3 +52,4 @@ print_string:
 	pop si
 	pop ax
 	ret
+

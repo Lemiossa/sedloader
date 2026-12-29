@@ -15,3 +15,15 @@ macro print arg* {
 	call print_string
 	pop si
 }
+
+macro putc c* {
+	push ax
+	mov al, c
+	call print_char
+	pop ax
+}
+
+macro newline {
+	putc 13
+	putc 10
+}

@@ -13,7 +13,8 @@ include "macros.inc"
 
 use16
 org STAGE1_OFF
-
+jmp short _start
+nop
 times 62 - ($ - $$) db 0
 
 _start:

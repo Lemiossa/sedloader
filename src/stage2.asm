@@ -15,35 +15,43 @@ use16
 org STAGE2_OFF
 
 _start:
-	cli
-	mov ax, STAGE2_SEG
-	mov es, ax
-	mov ds, ax
-	mov ss, ax
-	mov sp, STAGE1_OFF ; deixar a pilha do stage2 logo abaixo do stage1
-	sti
-	cld
-	mov byte[drive], dl
+    cli
+    mov ax, STAGE2_SEG
+    mov es, ax
+    mov ds, ax
+    mov ss, ax
+    mov sp, STAGE1_OFF ; deixar a pilha do stage2 logo abaixo do stage1
+    sti
+    cld
 
-	mov si, boot_msg
-	call print_string
+    mov byte[drive], dl 
 
-	mov al, byte[drive]
-	mov ah, 0
-	mov si, ax
-	
-	mov ax, 0
-	mov dx, 0
-	mov di, fat_part
-	call fat_init
-	jc .fat_error
-	
-	jmp halt
-	
+    mov ax, 0
+    mov dx, 0
+    mov si, fp
+    mov dl, byte[drive]
+    call fat_init
+    jc .fat_error
+    
+    mov si, fp
+    mov di, .fe
+    mov ax, 0
+    call fat_get_root_dir_entry
+    jc .fat_error
+    
+    mov si, .fe
+    mov cx, fe_s.sizeof
+    call print_buffer
+    
+    jmp halt
+    
 .fat_error:
-	mov si, fat_err_msg
-	call print_string
-	jmp halt
+    mov si, fat_err_msg
+    call print_string
+    jmp halt
+
+.fe: times fe_s.sizeof db 0
+.name: times 13 db 0
 
 ; Parar a CPU
 ; Entrada:
@@ -51,10 +59,10 @@ _start:
 ; Saída:
 ;   Nenhuma
 halt:
-	mov si, halt_msg
-	call print_string
-	cli
-	hlt
+    mov si, halt_msg
+    call print_string
+    cli
+    hlt
 
 SERIAL_QEMU equ 1
 
@@ -62,14 +70,14 @@ include "io/console.inc"
 include "io/disk.inc"
 include "io/debug.inc"
 include "filesystems/fat.inc"
+include "string.inc"
 include "messages.inc"
 
-
 drive:         db 0x00
-boot_msg:      db 'Sedloader stage2 ', VERSION, ENDL
-halt_msg:      db 'Sistema parado', ENDL
-init_fat_msg:  db 'Inicializando FAT', ENDL
-fat_err_msg:   db 'Falha ao iniciar sistema FAT', ENDL
-fat_part:      times fp.sizeof db 0
+halt_msg:      db 'System halted', ENDL
+init_fat_msg:  db 'Initializing FAT', ENDL
+fat_err_msg:   db 'Failed to start FAT', ENDL
+fp:            times fp_s.sizeof db 0
+dap:           times dap_s.sizeof db 0
 
 times (512 - ($ mod 512)) mod 512 db 0 ; multiplo de 512 bytes

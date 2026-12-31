@@ -19,6 +19,7 @@ STAGE2_SEG            equ 0x0000
 STAGE2_OFF            equ 0x8000
 STAGE2_SCT            equ 16
 STAGE2_LBA            equ 1
+SECTOR_SIZE           equ 512
 
 TMP_SECTOR_BUFFER_SEG equ 0x0000
 TMP_SECTOR_BUFFER_OFF equ 0x0500

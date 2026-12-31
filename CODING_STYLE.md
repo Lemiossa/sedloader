@@ -1,5 +1,11 @@
 # Estilo de código
 
+## Mensagens e comentários
+
+As mensagens e nomes dos programas devem ser em inglês.
+Os comentários e documentação em português.
+Usar a linguagem mais simples e as menores mensagens possível, sem firula.
+
 ## Assembly
 Todo arquivo .asm deve começar com o nome do arquivo uma pequena descrição dele(não é obrigatória) seguido da licença
 TEMPLATE:
@@ -47,6 +53,20 @@ A Nomeclatura também deve ser em snake_case.
 mov ax, 0x10 ; Move 0x10 para ax
 ```
 
+Toda e qualquer struct deve ter o sufixo _s, por exemplo:
+```asm
+virtual at 0
+    dap_s.size     rb 1
+    dap_s.res      rb 1
+    dap_s.sectors  rw 1
+    dap_s.offset   rw 1
+    dap_s.segment  rw 1
+    dap_s.lba_low  rd 1
+    dap_s.lba_high rd 1
+    dap_s.sizeof   = $
+end virtual
+```
+
 ## C
 
 Todo arquivo .c deve começar com o nome do arquivo uma pequena descrição dele(não é obrigatória) seguido da licença
@@ -72,9 +92,14 @@ A Nomeclatura também deve ser em snake_case.
 exemplo:
 ```c
 void hello_world(void) {
-	printf("Hello World\r\n");
+    printf("Hello World\r\n");
 }
 ```
+
+## Indentação
+
+Use apenas espaços para indentação (4 espaços por nível). Não use tabs.
+Exceção: Makefiles.
 
 ## Tags
 

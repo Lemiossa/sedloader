@@ -2,6 +2,9 @@
 
 Bootloader do sedge feito totalmente em assembly!
 
+Isso é uma reescrita do OS, só que agora separado do repositório(foi privado).
+Tô de férias, ent o desenvolvimento vai ser bem rápido, além de não ser meu primeiro bootloader.
+
 ## Compilando
 
 Execute o script de configuração:

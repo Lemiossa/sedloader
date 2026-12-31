@@ -9,6 +9,7 @@
 ; FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 ; LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 ; DEALINGS IN THE SOFTWARE.
-failed_to_read_msg: db 'Falha ao ler', 0
-disk_msg:           db 'disco', 0
-not_supported_msg:  db 'nao suportado', 0
+failed_to_read_msg: db 'Read failed', 0
+disk_msg:           db 'disk', 0
+not_supported_msg:  db 'not supported', 0
+sector_msg:         db 'sector', 0

@@ -3,13 +3,13 @@
 
 -include config.mk 
 
-VERSION 	:= v0.7.0
-NAME 		:= sedloader
+VERSION     := v0.7.0
+NAME        := sedloader
 
 SRCDIR      := $(CURDIR)/src
 TESTSDIR    := $(CURDIR)/tests
 
-AS 			?= nasm
+AS          ?= nasm
 CC          ?= gcc
 XXD         ?= xxd
 
@@ -19,7 +19,7 @@ RM          := rm -f
 QEMU        ?= qemu-system-i386
 MKFS_FAT    ?= mkfs.fat
 
-ASFLAGS 	:= -dVERSION=\"$(VERSION)\"
+ASFLAGS     := -dVERSION=\"$(VERSION)\"
 CPPFLAGS    := -DVERSION=\"$(VERSION)\"
 CFLAGS      := -O2 -Wall -Wextra
 
@@ -30,7 +30,7 @@ SRC         := $(CURDIR)/install.c
 STAGE1_H    := $(CURDIR)/stage1.h
 STAGE2_H    := $(CURDIR)/stage2.h
 
-TARGET 		?= $(CURDIR)/$(NAME)-installer
+TARGET      ?= $(CURDIR)/$(NAME)-installer
 
 .PHONY: all clean test FORCE
 
@@ -42,7 +42,7 @@ clean:
 test: $(TARGET)
 	$(MKDIR) $(TESTSDIR)
 	dd if=/dev/zero of=$(TESTSDIR)/disk.img bs=1440k count=1
-	$(MKFS_FAT) -F 12 -R 32 $(TESTSDIR)/disk.img
+	$(MKFS_FAT) -F 12 -R 32 -n SEDLOADER $(TESTSDIR)/disk.img
 	cp $(TESTSDIR)/disk.img $(TESTSDIR)/disk_copy.img
 	$(TARGET) $(TESTSDIR)/disk.img
 	$(QEMU) -fda $(TESTSDIR)/disk.img -serial stdio
@@ -59,10 +59,19 @@ $(TARGET): $(SRC) $(STAGE1_H) $(STAGE2_H)
 	$(MKDIR) $(dir $@)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -o $@ $<
 
-$(STAGE1): $(SRCDIR)/stage1.asm
+$(STAGE1): $(SRCDIR)/stage1.asm 
 	$(MKDIR) $(dir $@)
 	$(AS) $(ASFLAGS) $< $@
 
 $(STAGE2): $(SRCDIR)/stage2.asm
 	$(MKDIR) $(dir $@)
 	$(AS) $(ASFLAGS) $< $@
+
+# Dependencias manuais aqui
+$(SRCDIR)/stage1.asm: $(SRCDIR)/config.inc $(SRCDIR)/macros.inc \
+	$(SRCDIR)/io/console.inc $(SRCDIR)/io/disk.inc
+
+$(SRCDIR)/stage2.asm: $(SRCDIR)/config.inc $(SRCDIR)/macros.inc $(SRCDIR)/messages.inc \
+	$(SRCDIR)/string.inc \
+	$(SRCDIR)/filesystems/fat.inc \
+	$(SRCDIR)/io/console.inc $(SRCDIR)/io/disk.inc $(SRCDIR)/io/debug.inc

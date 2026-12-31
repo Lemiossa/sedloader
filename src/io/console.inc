@@ -19,20 +19,20 @@ ENDL equ 0x0D, 0x0A, 0x00
 ; Saída:
 ;   Nenhuma
 print_char:
-	push ax
-	mov ah, 0x0E
-	int 0x10
-	pop ax
+    push ax
+    mov ah, 0x0E
+    int 0x10
+    pop ax
 match =1, SERIAL_QEMU {
-	push ax
-	push dx
-	mov ah, 0x01
-	mov dx, 0x00
-	int 0x14
-	pop dx
-	pop ax
+    push ax
+    push dx
+    mov ah, 0x01
+    mov dx, 0x00
+    int 0x14
+    pop dx
+    pop ax
 }
-	ret
+    ret
 
 ; Imprime uma string no console usando print_char
 ; Entrada:
@@ -40,16 +40,16 @@ match =1, SERIAL_QEMU {
 ; Saída:
 ;   Nenhuma
 print_string:
-	push ax
-	push si 
+    push ax
+    push si 
 .loop:
-	lodsb
-	test al, al
-	jz .end
-	call print_char
-	jmp .loop
+    lodsb
+    test al, al
+    jz .end
+    call print_char
+    jmp .loop
 .end:
-	pop si
-	pop ax
-	ret
+    pop si
+    pop ax
+    ret
 

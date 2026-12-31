@@ -1,6 +1,18 @@
 # Changelog
 Todas as versões do sedloader
 
+## [0.8.0] - 31/12/2026
+
+- Removido TABS('\t').
+- Mensagens em inglês agora.
+- Agumas correções de bugs.
+- Adicionado fat_get_root_dir_entry(testado).
+- Nova regra de structs no CODING_STYLE.md.
+- disk_read agora é compatível com DAP.
+- Novas funções de debug: print_buffer e print_dword.
+
+ULTIMA UPDATE DO ANO!
+
 ## [0.7.0] - 29/12/2026
 
 Instalador do bootloader em C (install.c): grava o stage1 no setor de boot com assinatura 0xAA55 e o stage2 nos setores seguintes. Uso: `./install <disco>`.
@@ -34,8 +46,8 @@ Mudei o estilo de código.
 ## [0.3.1] - 19/12/2026
 
 Pequena correção no configure.sh:
-	*Antes*: deixava passar um comando e tinha duas funções: uma pra checar se um comando existe, e outra que faz isso e ainda adiciona no config.mk
-	*Agora*: Fiz a check_cmd fazer os dois e corrigi o problema de deixar um comando inexistente como "ok"
+    *Antes*: deixava passar um comando e tinha duas funções: uma pra checar se um comando existe, e outra que faz isso e ainda adiciona no config.mk
+    *Agora*: Fiz a check_cmd fazer os dois e corrigi o problema de deixar um comando inexistente como "ok"
 Também criei o arquivo de utilitários de disco no disk.inc em src/
 
 ## [0.3.0] - 16/12/2026

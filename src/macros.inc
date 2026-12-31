@@ -10,20 +10,30 @@
 ; LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 ; DEALINGS IN THE SOFTWARE.
 macro print arg* {
-	push si
-	mov si, arg
-	call print_string
-	pop si
+    push si
+    mov si, arg
+    call print_string
+    pop si
 }
 
 macro putc c* {
-	push ax
-	mov al, c
-	call print_char
-	pop ax
+    push ax
+    mov al, c
+    call print_char
+    pop ax
 }
 
 macro newline {
-	putc 13
-	putc 10
+    putc 13
+    putc 10
+}
+
+macro pushs [reg] {
+    forward
+        push reg
+}
+
+macro pops [reg] {
+    reverse
+        pop reg
 }

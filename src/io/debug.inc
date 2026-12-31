@@ -17,16 +17,16 @@ use16
 ; Saída:
 ;    Nenhuma
 print_nibble:
-	push ax
-	push bx
-	and al, 0x0F
-	movzx bx, al
-	mov al, byte[cs:.chars+bx]
-	call print_char
+    push ax
+    push bx
+    and al, 0x0F
+    movzx bx, al
+    mov al, byte[cs:.chars+bx]
+    call print_char
 .ret:
-	pop bx
-	pop ax
-	ret
+    pop bx
+    pop ax
+    ret
 .chars: db '0123456789abcdef'
 
 ; Imprime um byte em al
@@ -35,16 +35,16 @@ print_nibble:
 ; Saída:
 ;    Nenhuma
 print_byte:
-	; Imprimir nibble alto
-	push ax
-	shr al, 4
-	call print_nibble
-	pop ax
-	; Imprimir nibble baixo
-	push ax
-	call print_nibble
-	pop ax
-	ret
+    ; Imprimir nibble alto
+    push ax
+    shr al, 4
+    call print_nibble
+    pop ax
+    ; Imprimir nibble baixo
+    push ax
+    call print_nibble
+    pop ax
+    ret
 
 ; Imprime um word em ax
 ; Entrada:
@@ -52,9 +52,50 @@ print_byte:
 ; Saída:
 ;   Nenhuma
 print_word:
-	push ax
-	mov al, ah
-	call print_byte
-	pop ax
-	call print_byte
-	ret
+    push ax
+    mov al, ah
+    call print_byte
+    pop ax
+    call print_byte
+    ret
+
+; Imprime um dword em ax
+; Entrada:
+;   DX:AX: Dword
+; Saída:
+;   Nenhuma
+print_dword:
+    push ax
+    mov ax, dx
+    call print_word
+    pop ax
+    call print_word
+    ret
+
+; Imprime N bytes de um buffer
+; Entrada:
+;   DS:SI: Buffer;
+;   CX: N
+; Saída:
+;   Nenhuma
+print_buffer:
+    pushs ax, bx
+    pushf
+    mov bx, 0
+    loop .print_loop
+    jmp .ret
+.print_loop:
+    lodsb
+    call print_byte
+    cmp bx, 20
+    jb .no_newline
+    mov bx, 0
+    newline
+.no_newline:
+    putc ' '
+    inc bx
+    loop .print_loop
+.ret:
+    popf
+    pops ax, bx
+    ret

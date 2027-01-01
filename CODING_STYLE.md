@@ -105,3 +105,4 @@ Exceção: Makefiles.
 
 As tags devem ser escritas no formato "MAJOR.MINOR.PATCH".
 Ou seja, devem ser 0.6.0, 0.6.1 e etc.
+A partir da 0.8.0, o prefixo 'v' é proibido.

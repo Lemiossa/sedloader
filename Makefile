@@ -3,7 +3,7 @@
 
 -include config.mk 
 
-VERSION     := 0.8.0
+VERSION     := 0.9.0
 NAME        := sedloader
 
 SRCDIR      := $(CURDIR)/src
@@ -18,6 +18,7 @@ RM          := rm -f
 
 QEMU        ?= qemu-system-i386
 MKFS_FAT    ?= mkfs.fat
+MCOPY       ?= mcopy
 
 ASFLAGS     := -dVERSION=\"$(VERSION)\"
 CPPFLAGS    := -DVERSION=\"$(VERSION)\"
@@ -45,6 +46,9 @@ test: $(TARGET)
 	$(MKFS_FAT) -F 12 -R 32 -n SEDLOADER $(TESTSDIR)/disk.img
 	cp $(TESTSDIR)/disk.img $(TESTSDIR)/disk_copy.img
 	$(TARGET) $(TESTSDIR)/disk.img
+	$(MKDIR) $(TESTSDIR)/root_dir
+	printf "Hello World\r\n" > $(TESTSDIR)/root_dir/text.txt
+	$(MCOPY) -i $(TESTSDIR)/disk.img $(TESTSDIR)/root_dir/* "::/"
 	$(QEMU) -fda $(TESTSDIR)/disk.img -serial stdio
 
 $(STAGE1_H): $(STAGE1)

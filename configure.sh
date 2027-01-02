@@ -33,4 +33,5 @@ check_cmd "xxd"              "XXD"      || exit 1
 
 # Opcionais
 check_cmd "mkfs.fat"         "MKFS_FAT"
+check_cmd "mcopy"            "MCOPY"
 check_cmd "qemu-system-i386" "QEMU"

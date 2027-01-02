@@ -34,14 +34,18 @@ _start:
     jc .fat_error
     
     mov si, fp
-    mov di, .fe
-    mov ax, 0
-    call fat_get_root_dir_entry
+    mov di, .fat_name
+    call fat_find_root_dir_entry
     jc .fat_error
     
-    mov si, .fe
-    mov cx, fe_s.sizeof
-    call print_buffer
+    putc 'i'
+    putc 'n'
+    putc 'd'
+    putc 'e'
+    putc 'x'
+    putc '='
+    call print_word
+    newline
     
     jmp halt
     
@@ -50,8 +54,7 @@ _start:
     call print_string
     jmp halt
 
-.fe: times fe_s.sizeof db 0
-.name: times 13 db 0
+.fat_name: db 'TEXT    ', 'TXT'
 
 ; Parar a CPU
 ; Entrada:
@@ -76,7 +79,7 @@ include "messages.inc"
 drive:         db 0x00
 halt_msg:      db 'System halted', ENDL
 init_fat_msg:  db 'Initializing FAT', ENDL
-fat_err_msg:   db 'Failed to start FAT', ENDL
+fat_err_msg:   db 'FAT error', ENDL
 fp:            times fp_s.sizeof db 0
 dap:           times dap_s.sizeof db 0
 

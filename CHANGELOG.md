@@ -1,6 +1,12 @@
 # Changelog
 Todas as versões do sedloader
 
+## [0.9.0] - 01/01/2027
+
+- Adicionei função que procura entradas pelo nome no diretório raíz: fat_find_root_dir_entry
+- Mudei `build/` pra `tests/` no .gitginore
+- Agora crio um text.txt na imagem de testes
+
 ## [0.8.0] - 31/12/2026
 
 - Removido TABS('\t').

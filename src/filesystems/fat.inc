@@ -40,6 +40,7 @@ virtual at 0
     fp_s.sectors_per_fat       rw 1
     fp_s.sectors_per_cluster   rw 1
     fp_s.root_dir_sectors      rw 1
+    fp_s.root_dir_entries      rw 1
     fp_s.first_data_sector     rd 1 ; Relativo ao first_sector
     fp_s.first_fat_sector      rw 1 ; Relativo ao first_sector
     fp_s.first_root_dir_sector rd 1 ; Relativo ao first_sector
@@ -231,6 +232,10 @@ fat_init:
     ; Sectors per cluster
     mov ax, word[es:bx+bpb_s.sectors_per_cluster]
     mov word[si+fp_s.sectors_per_cluster], ax
+
+    ; Root dir entries
+    mov ax, word[es:bx+bpb_s.root_dir_entries]
+    mov word[si+fp_s.root_dir_entries], ax
     
     ; Total sectors
     mov ax, word[es:bx+bpb_s.total_sectors16]
@@ -440,6 +445,45 @@ fat_get_root_dir_entry:
 .ret:
     pops ax, bx, cx, dx, si, di, es
     ret
+
+; Procura uma entrada na root dir pelo nome
+; Entrada:
+;   DS:SI: Endereço da estrutura de partição
+;   ES:DI: Nome FAT
+; Saída:
+;   CF: Setado se houver erro
+;   AX: Índice dentro do root_dir
+fat_find_root_dir_entry:
+    pushs si, di, es
+    mov cx, word[si+fp_s.root_dir_entries]
+    mov ax, 0
+.find_loop:
+    pushs di, es
+    push cs
+    pop es
+    mov di, .fe
+    call fat_get_root_dir_entry
+    pops di, es
+    
+    pushs cx, si, di, ds, es
+    mov si, .fe
+    mov cx, 11
+    repe cmpsb
+    pops cx, si, di, ds, es
+    je .success
+    
+    inc ax
+    loop .find_loop
+    jmp .error
+.success:
+    clc
+    jmp .ret
+.error:
+    stc
+.ret:
+    pops si, di, es
+    ret
+.fe: times fe_s.sizeof db 0
 
 fat_name_fat12:                  db 'FAT12', 0
 fat_name_fat16:                  db 'FAT16', 0
